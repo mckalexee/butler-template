@@ -1,18 +1,18 @@
 # Butler
 
-Butler is a template for a personal system assistant that runs in a coding agent. You keep one private repository that holds your dotfiles, scripts, skills, and the agent's memory of your system. You open your agent in that folder, and it continues where the last session ended.
+Butler is a template repository for a personal assistant that runs in a coding agent such as Claude Code. The agent records what it learns about your machine, tools, and projects as Markdown files in `memory/`, and it reads the relevant files before each task. The repository also tracks your dotfiles, scripts, and agent skills.
 
-The template ships the layout and the rules. It ships no memory, no dotfiles, and no scripts. Your butler fills those in as you work with it.
+The template contains the instruction file, a first-run setup procedure, and the folder layout. The `memory/`, `dotfiles/`, `scripts/`, and `skills/` folders start empty.
 
-## Get started
+## Set up
 
-1. Create your own private repository from this template. Your butler stores personal details, so keep the repository private.
+1. Create a private repository from this template. Memory files hold details about you and your machine, so the repository must be private.
 
    ```bash
    gh repo create butler --template mckalexee/butler-template --private --clone
    ```
 
-   You can also click **Use this template** on GitHub, choose **Private**, and clone the result.
+   Alternatively, click **Use this template** on GitHub, select **Private**, and clone the new repository.
 
 1. Open your agent in the folder.
 
@@ -20,19 +20,29 @@ The template ships the layout and the rules. It ships no memory, no dotfiles, an
    cd butler && claude
    ```
 
-1. Ask for anything. On the first run, the agent sees that no owner profile exists and runs a short setup: it checks that the repository is private, learns your machine, asks you a few questions, and offers to track your existing dotfiles.
+1. Send any request. Because no owner profile exists yet, the agent follows `SETUP.md` first. It checks that the repository is private, checks your operating system, shell, and git setup, asks you a few questions, and offers to track your existing dotfiles.
 
-To run setup again later, ask the agent to run setup again.
+To repeat setup later, ask the agent to run it again.
 
-## How it works
+## Instructions
 
-`AGENTS.md` is the instruction file. It holds the working principles, the memory rules, and the folder conventions. `CLAUDE.md` imports it, so Claude Code and any agent that reads `AGENTS.md`, such as Codex, load the same rules.
+`AGENTS.md` is the instruction file. It holds the working principles, the memory rules, and the folder conventions. `CLAUDE.md` contains one line that imports `AGENTS.md`, so Claude Code and agents that read `AGENTS.md` directly, such as Codex, load the same rules.
 
-The agent keeps the facts it learns about your systems, projects, and people in `memory/`, one Markdown file per topic. At the start of a task, it lists the folder and opens the files whose names match the task. Each time it learns something new, it updates memory, commits, and pushes.
+To change how the agent behaves, edit `AGENTS.md`. The agent loads the whole file in every session, so a long file uses context in every session. To give the agent a repeatable procedure, add a skill in `skills/`.
 
-Your preferences for how the agent works and writes don't go in `memory/`. They go in the agent's built-in memory, such as Claude Code's auto memory, or in `AGENTS.md` as rules.
+## Memory
 
-Secrets stay out of the repository, even though it's private. Keep tokens, passwords, and keys in a file outside it, such as `~/.secrets`, and have your shell config load that file.
+The agent stores facts about your systems, tools, projects, and people in `memory/`, with one Markdown file per topic. Before each task, it lists the folder and opens the files whose names match the task. When it learns a new fact, it updates the file, commits, and pushes.
+
+Because memory is tracked in git, every session reads the same files, and you can run several sessions at the same time. If another session pushed first, the agent rebases onto that commit and pushes again.
+
+To correct a fact, edit or delete the file in `memory/`, or ask the agent to.
+
+Preferences for how the agent works and writes don't go in `memory/`. They go in the agent's built-in memory, such as Claude Code's auto memory, or in `AGENTS.md` as rules.
+
+## Secrets
+
+Don't put secrets in the repository, even though it's private. Keep tokens, passwords, and keys in a file outside the repository, such as `~/.secrets`, and load that file from your shell config.
 
 ## Layout
 
@@ -48,12 +58,6 @@ Secrets stay out of the repository, even though it's private. Keep tokens, passw
 | `skills/` | Agent skills, linked into your agents' user-level folders |
 | `agents/` | Subagent definitions, linked the same way |
 | `output/` | Scratch space, ignored by git |
-
-## Make it yours
-
-- To change how your butler behaves, edit `AGENTS.md`. It loads in every session, so keep it short.
-- To teach it a repeatable procedure, add a skill in `skills/`.
-- To correct a fact, edit or delete the file in `memory/`.
 
 ## Platform support
 
