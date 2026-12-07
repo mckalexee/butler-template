@@ -41,7 +41,7 @@ Ask about these topics:
 
 Ask whether the owner wants this repository to track their existing config files, such as the shell and git configuration. For each file they choose:
 
-1. Read the file and check it for secrets. If it contains a token, a password, or a key, stop and agree with the owner on an untracked file to hold the secret.
+1. Read the file and check it for secrets. If it contains a token, a password, or a key, stop and agree with the owner on a file outside this repository to hold the secret, such as `~/.secrets`.
 1. Tell the owner the two commands you plan to run, and wait for a yes.
 1. Move the file into `dotfiles/`, and create a symlink from the original path to the new location.
 1. Confirm that the symlink resolves and that the shell or tool still loads the file.
@@ -54,8 +54,10 @@ On native Windows, symlinks need Developer Mode or the Windows Subsystem for Lin
 
 Write only what you verified or what the owner told you.
 
-- `memory/owner-profile.md`: who the owner is, what they use you for, and how they want you to work.
+- `memory/owner-profile.md`: who the owner is and what they use you for.
 - `memory/system-setup.md`: the operating system, shell, and package manager, every symlink you created with its target, and where secrets live.
+
+Keep the owner's working preferences out of `memory/`. These are the interview answers about how they like answers and what you must never do without asking. Save them in your built-in memory. If you have no built-in memory, add them to `AGENTS.md` as rules, with the owner's yes.
 
 ## 6. Commit and report
 

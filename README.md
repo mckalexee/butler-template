@@ -28,7 +28,11 @@ To run setup again later, ask the agent to run setup again.
 
 `AGENTS.md` is the instruction file. It holds the working principles, the memory rules, and the folder conventions. `CLAUDE.md` imports it, so Claude Code and any agent that reads `AGENTS.md`, such as Codex, load the same rules.
 
-The agent keeps what it learns in `memory/`, one Markdown file per topic. At the start of a task, it lists the folder and opens the files whose names match the task. Each time it learns something new, it updates memory, commits, and pushes.
+The agent keeps the facts it learns about your systems, projects, and people in `memory/`, one Markdown file per topic. At the start of a task, it lists the folder and opens the files whose names match the task. Each time it learns something new, it updates memory, commits, and pushes.
+
+Your preferences for how the agent works and writes don't go in `memory/`. They go in the agent's built-in memory, such as Claude Code's auto memory, or in `AGENTS.md` as rules.
+
+Secrets stay out of the repository, even though it's private. Keep tokens, passwords, and keys in a file outside it, such as `~/.secrets`, and have your shell config load that file.
 
 ## Layout
 
