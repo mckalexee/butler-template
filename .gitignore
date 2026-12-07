@@ -1,0 +1,10 @@
+# Scratch space for temporary files
+output/*
+!output/.gitkeep
+
+# Machine-local agent state
+.claude/settings.local.json
+.claude/worktrees/
+
+# macOS folder metadata
+.DS_Store
